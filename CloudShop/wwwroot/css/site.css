@@ -34,3 +34,11 @@ button {
     background-color: #e63946 !important;
     border-color: #e63946 !important;
 }
+.btn,
+.btn-primary,
+button,
+input[type="submit"],
+a.btn {
+    background-color: #e63946 !important;
+    border-color: #e63946 !important;
+}
