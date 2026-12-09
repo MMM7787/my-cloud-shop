@@ -33,10 +33,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Добавьте этот шаг ПЕРЕД шагом сборки Docker
+      - name: Set lowercase repository name
+        run: echo "REPO_LC=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
       - name: Build and push Docker image
-        # Шаг CD: Собираем контейнер из Dockerfile и публикуем его в облачный реестр
         uses: docker/build-push-action@v5
         with:
           context: ./CloudShop
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/my-cloud-shop:latest
+          # Используйте новую переменную окружения вместо github.repository
+          tags: ghcr.io/${{ env.REPO_LC }}:latest
