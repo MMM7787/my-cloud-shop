@@ -39,4 +39,4 @@ jobs:
         with:
           context: ./CloudShop
           push: true
-            tags: ghcr.io/${{ lower(github.repository_owner) }}/my-cloud-shop:latest
+          tags: ghcr.io/${{ lower(github.repository_owner) }}/my-cloud-shop:latest
