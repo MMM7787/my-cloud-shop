@@ -3,7 +3,7 @@ name: CI-CD Build and Push
 # Условие запуска: робот срабатывает при каждом git push в ветку main
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "origin/main" ]
 
 jobs:
   build-and-push:
